@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفاجأة توتي ❤️🎉</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: #12091c;
+      color: #fff;
+    }
+    body {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .bg-img {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .bg-shade {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 8, 28, 0.42);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .top-controls {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+    }
+    .ctrl-btn {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(34, 14, 54, 0.78);
+      color: #fff;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .box {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 340px;
+      background: rgba(74, 24, 96, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+    .box.wide {
+      max-width: 440px;
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fce7f3;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 1.2rem; margin-bottom: 6px; }
+    p { font-size: 0.9rem; color: #f5d0fe; margin-bottom: 12px; line-height: 1.5; }
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(15, 6, 26, 0.55);
+      color: #fff;
+      font-size: 0.98rem;
+      text-align: center;
+      outline: none;
+    }
+    .pass-wrap input {
+      padding-left: 42px;
+      margin-bottom: 0;
+    }
+    .eye-btn {
+      position: absolute;
+      left: 8px;
+      background: none;
+      border: none;
+      color: #fbcfe8;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ec4899, #e11d48);
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .err { color: #fda4af; font-size: 0.84rem; min-height: 18px; margin-bottom: 6px; }
+    .msg { font-size: 0.94rem; line-height: 1.9; color: #fff; margin: 10px 0 14px; }
+    .quote {
+      display: block;
+      margin: 12px 0;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.14);
+      color: #fbcfe8;
+      font-weight: 700;
+    }
+    .wa-link { display: block; text-decoration: none; }
+    .wa-btn { background: linear-gradient(135deg, #16a34a, #0f766e) !important; }
+    .hidden-input { display: none; }
+  </style>
+</head>
+<body>
+
+  <img id="bgImg" src="us.jpg?v=1" alt="" class="bg-img" />
+  <div class="bg-shade"></div>
+
+  <div class="top-controls">
+    <button type="button" class="ctrl-btn" id="audioBtn">🔇</button>
+    <label for="filePick" class="ctrl-btn" style="cursor:pointer;">🖼️</label>
+    <input type="file" id="filePick" accept="image/*" class="hidden-input" />
+  </div>
+  <audio id="song" src="song.mp3" loop preload="auto"></audio>
+
+  <div class="box" id="s1">
+    <div class="badge">1 / 9</div>
+    <h1>الباسورد السري 🔐</h1>
+    <p>اكتب كلمة السر عشان تبدأ</p>
+    <div class="pass-wrap">
+      <input type="password" id="pass" placeholder="" autocomplete="off" />
+      <button type="button" class="eye-btn" id="eyeBtn" aria-label="إظهار أو إخفاء الباسورد">👁️</button>
+    </div>
+    <div class="err" id="e1"></div>
+    <button type="button" class="btn" onclick="checkPass()">التالي</button>
+  </div>
+
+  <div class="box" id="s2" style="display:none;">
+    <div class="badge">2 / 9</div>
+    <h1>أول لقاء 📅</h1>
+    <p>أول مرة شوفنا بعض فيها كان يوم كام؟</p>
+    <input type="text" id="q2" placeholder="يوم/شهر/سنة" autocomplete="off" />
+    <div class="err" id="e2"></div>
+    <button type="button" class="btn" onclick="checkD1()">التالي</button>
+  </div>
+
+  <div class="box" id="s3" style="display:none;">
+    <div class="badge">3 / 9</div>
+    <h1>أول اعتراف ❤️</h1>
+    <p>وأول مرة قولتلي فيها بحبك كانت يوم كام؟</p>
+    <input type="text" id="q3" placeholder="يوم/شهر/سنة" autocomplete="off" />
+    <div class="err" id="e3"></div>
+    <button type="button" class="btn" onclick="checkD2()">التالي</button>
+  </div>
+
+  <div class="box" id="s4" style="display:none;">
+    <div class="badge">4 / 9</div>
+    <h1>ذكرى لا تُنسى ✨</h1>
+    <p>لحظة عمرك ما تنساها مابينا؟</p>
+    <input type="text" id="q4" placeholder="اكتب اللحظة..." />
+    <button type="button" class="btn" onclick="go('s4','s5')">التالي</button>
+  </div>
+
+  <div class="box" id="s5" style="display:none;">
+    <div class="badge">5 / 9</div>
+    <h1>أجمل ما فيّا 🌸</h1>
+    <p>إيه أكتر حاجة بتحبها فيا؟</p>
+    <input type="text" id="q5" placeholder="اكتب إجابتك..." />
+    <button type="button" class="btn" onclick="go('s5','s6')">التالي</button>
+  </div>
+
+  <div class="box" id="s6" style="display:none;">
+    <div class="badge">6 / 9</div>
+    <h1>لحظة الحب الأكبر 🥹</h1>
+    <p>إيه أكتر وقت حسيت إنك بتحبني أوي؟</p>
+    <input type="text" id="q6" placeholder="اكتب إجابتك..." />
+    <button type="button" class="btn" onclick="go('s6','s7')">التالي</button>
+  </div>
+
+  <div class="box" id="s7" style="display:none;">
+    <div class="badge">7 / 9</div>
+    <h1>أمنية السنة الجديدة 🌟</h1>
+    <p>إيه الأمنية اللي نفسك تحققها السنة دي؟</p>
+    <input type="text" id="q7" placeholder="اكتب أمنيتك..." />
+    <button type="button" class="btn" onclick="go('s7','s8')">التالي</button>
+  </div>
+
+  <div class="box" id="s8" style="display:none;">
+    <div class="badge">8 / 9</div>
+    <h1>أغنيتنا 🎶</h1>
+    <p>إيه الأغنية اللي بتفكرك بيا أو بينا؟</p>
+    <input type="text" id="q8" placeholder="اسم الأغنية..." />
+    <button type="button" class="btn" onclick="go('s8','s9')">التالي</button>
+  </div>
+
+  <div class="box" id="s9" style="display:none;">
+    <div class="badge">9 / 9</div>
+    <h1>خروجة الميموري الجديدة 🗺️</h1>
+    <p>لو هنعمل خروجة جديدة السنة دي، نفسك نروح فين؟</p>
+    <input type="text" id="q9" placeholder="نفسك نروح فين؟..." />
+    <button type="button" class="btn" onclick="finishGift()">افتح الرسالة 🎉</button>
+  </div>
+
+  <div class="box wide" id="gift" style="display:none;">
+    <div class="badge">❤️</div>
+    <h1>كل سنة وأنت طيب يا توتي</h1>
+    <div class="msg">
+      أجمل حاجة حصلتلي إنك في حياتي يا توتي. أنا مكنتش هعرف أعيش حياتي من غيرك، ولا عرفت الفرحة إلا لما بقيت في حياتي. إنت بتحققلي كل اللي نفسي فيه، وإنت بالنسبة لي كل حاجة في دنيتي: حبيبي وصاحبي وبابايا وأخويا وابني وكل حاجة حرفيًا. شريكي في الفرح والحزن، وشريكي في رحلة الجامعة وما بعد الجامعة؛ من غيرك مكنتش هعرف أحب سنين الجامعة دي ولا أعدي ضغطها بنفس الخفة.
+      <span class="quote">«قطتي يا قطتي يا أغلى حاجة في دنيتي» 🐱❤️</span>
+      ربنا يخليك ليا يا خطيبي يا حبيبي، بحبك وبحب خوفك عليا وغيرتك عليا اللي بتحسسني إني في أمان دايمًا. ميرسي إنك بتخليني أحس إني بنتك وحبيبتك ومامتك وصحبتك، وشكراً على كل مرة هوّنت فيها عليا وسمعتني قبل ما أتكلم. كل سنة وأنت طيب وبخير، ويا رب دايمًا مع بعض في كل خطوة جاية.
+    </div>
+    <a id="waLink" href="#" target="_blank" rel="noopener" class="wa-link">
+      <button type="button" class="btn wa-btn">ابعت إجاباتك واتساب</button>
+    </a>
+  </div>
+
+  <script>
+    const WA_PHONE = "201026664024";
+    const song = document.getElementById("song");
+    const audioBtn = document.getElementById("audioBtn");
+    const bgImg = document.getElementById("bgImg");
+    const filePick = document.getElementById("filePick");
+    const passInput = document.getElementById("pass");
+    const eyeBtn = document.getElementById("eyeBtn");
+
+    function playSong() {
+      song.play().then(() => { audioBtn.textContent = "🔊"; }).catch(() => { audioBtn.textContent = "🔇"; });
+    }
+    audioBtn.addEventListener("click", () => {
+      if (song.paused) playSong();
+      else { song.pause(); audioBtn.textContent = "🔇"; }
+    });
+    eyeBtn.addEventListener("click", () => {
+      passInput.type = passInput.type === "password" ? "text" : "password";
+    });
+    filePick.addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) bgImg.src = URL.createObjectURL(f);
+    });
+
+    function go(a, b) {
+      document.getElementById(a).style.display = "none";
+      document.getElementById(b).style.display = "block";
+      playSong();
+    }
+    function normText(s) { return s.trim().replace(/\s+/g, " ").replace(/ة/g, "ه"); }
+    function normDate(s) { return s.trim().replace(/[\s\-]/g, "/").replace(/^0+(\d)/, "$1").replace(/\/0+(\d)/, "/$1"); }
+
+    function checkPass() {
+      if (normText(passInput.value) === "بحب جمانه") {
+        document.getElementById("e1").textContent = "";
+        go("s1", "s2");
+      } else {
+        document.getElementById("e1").textContent = "الباسورد غلط";
+      }
+    }
+    passInput.addEventListener("keydown", (e) => { if (e.key === "Enter") checkPass(); });
+
+    function checkD1() {
+      if (normDate(document.getElementById("q2").value) === "4/12/2023") {
+        document.getElementById("e2").textContent = "";
+        go("s2", "s3");
+      } else {
+        document.getElementById("e2").textContent = "التاريخ غلط 😅";
+      }
+    }
+    function checkD2() {
+      if (normDate(document.getElementById("q3").value) === "18/11/2023") {
+        document.getElementById("e3").textContent = "";
+        go("s3", "s4");
+      } else {
+        document.getElementById("e3").textContent = "لأ مش ده التاريخ 😅";
+      }
+    }
+    function finishGift() {
+      const g = (id) => document.getElementById(id).value.trim() || "-";
+      const txt =
+        `إجابات توتي ❤️🎉\n` +
+        `1) أول لقاء: 4/12/2023\n` +
+        `2) أول بحبك: 18/11/2023\n` +
+        `3) لحظة لا تُنسى: ${g("q4")}\n` +
+        `4) أكتر حاجة بتحبها فيا: ${g("q5")}\n` +
+        `5) أكتر وقت حسيت بحبك: ${g("q6")}\n` +
+        `6) أمنية السنة دي: ${g("q7")}\n` +
+        `7) أغنية بتفكرك بينا: ${g("q8")}\n` +
+        `8) خروجة الميموري الجديدة: ${g("q9")}`;
+      document.getElementById("waLink").href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(txt)}`;
+      go("s9", "gift");
+    }
+  </script>
+</body>
+</html>
